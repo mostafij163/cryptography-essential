@@ -1,18 +1,7 @@
 import { ReadStream } from "fs";
 import { Algorithm } from "./algorithm.ts";
-import {
-  createHash,
-  type BinaryLike,
-  type HashOptions,
-  type BinaryToTextEncoding,
-} from "crypto";
+import { createHash, type BinaryLike, type BinaryToTextEncoding } from "crypto";
 
-/**
- * generate 256-bit hash
- * @param stream: ReadStream
- * @param encoding: BinaryToTextEncoding
- * @returns 256-bit hash digest
- */
 type HashValue = BinaryLike | ReadStream;
 
 export class SHA2 extends Algorithm {

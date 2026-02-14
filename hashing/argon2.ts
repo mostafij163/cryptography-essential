@@ -2,12 +2,6 @@ import argon2 from "argon2";
 import { Algorithm } from "./algorithm.ts";
 import { type BinaryToTextEncoding } from "crypto";
 
-/**
- * hash password with argon2
- * @param {argon2.Options} options - Argon2 configuration options
- * @returns {Argon2} - Argon2 instance
- */
-
 export class Argon2 extends Algorithm {
   private options?: argon2.Options;
 
