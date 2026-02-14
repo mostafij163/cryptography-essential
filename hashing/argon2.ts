@@ -9,20 +9,18 @@ import { type BinaryToTextEncoding } from "crypto";
  */
 
 export class Argon2 extends Algorithm {
-  private _options?: argon2.Options;
+  private options?: argon2.Options;
 
-  constructor(options?: argon2.Options, digestEncoding?: BinaryToTextEncoding) {
-    super();
-    this._options = options ?? {};
-    this._digestEncoding = digestEncoding ?? "base64";
+  constructor(options?: argon2.Options, encoding?: BinaryToTextEncoding) {
+    super(encoding);
+    this.options = options ?? {};
   }
 
   public async digest(password: string): Promise<string> {
-    this._hash = await argon2.hash(password, this._options);
-    return this._hash;
+    return await argon2.hash(password, this.options);
   }
 
-  public async compare(password: string): Promise<boolean> {
-    return await argon2.verify(this._hash, password, this._options);
+  public async compare(password: string, hash: string): Promise<boolean> {
+    return await argon2.verify(hash, password, this.options);
   }
 }

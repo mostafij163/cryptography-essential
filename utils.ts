@@ -3,6 +3,7 @@ import { Algorithm } from "./hashing/algorithm.ts";
 
 export class ComparePassword {
   private algorithm: Algorithm;
+  private hash!: string;
   private rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout,
@@ -22,13 +23,13 @@ export class ComparePassword {
 
   public async askPassword() {
     const pass = await this.question("Enter a password: ");
-    await this.algorithm.digest(pass);
+    this.hash = await this.algorithm.digest(pass);
     return this;
   }
 
   public async compare() {
     const pass = await this.question("Verify password: ");
-    const isValid = await this.algorithm.compare(pass);
+    const isValid = await this.algorithm.compare(pass, this.hash);
     this.rl.close();
     console.log("Password verification: ", isValid);
   }
